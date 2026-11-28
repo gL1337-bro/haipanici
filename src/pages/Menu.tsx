@@ -35,7 +35,7 @@ export const Menu: React.FC<MenuProps> = ({
   const badgeT = translations[language].badges;
 
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const activeCategory = 'all';
+  const [activeCategory, setActiveCategory] = useState<CategoryId>('all');
 
   const categories: { id: CategoryId; label: string }[] = [
     { id: 'all', label: t.categories.all },
@@ -80,7 +80,22 @@ export const Menu: React.FC<MenuProps> = ({
 
           {/* Search & Filter Bar */}
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-12">
-            {/* Search Input only */}
+            {/* Category Pills + Search */}
+            <div className="flex flex-wrap gap-2 mb-4 md:mb-0">
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  className={`px-4 py-2 rounded-full bg-${cat.id === activeCategory ? '#F4B41A' : '#1C1916'} border border-${cat.id === activeCategory ? '#F4B41A' : '#2E2924'} text-${cat.id === activeCategory ? '#12100E' : '#A89F94'} font-semibold uppercase text-xs transition-colors group ${cat.id === activeCategory ? 'shadow-md' : ''} ${cat.id === 'all' && 'border-b-2'}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveCategory(cat.id);
+                  }}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
             <div className="relative w-full md:w-80">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#2E2924]" />
               <input
