@@ -33,39 +33,49 @@ export const DishQuickViewModal: React.FC<DishQuickViewModalProps> = ({
     };
   }, [dish, onClose]);
 
+  if (!dish) return null;
+
   return (
     <AnimatePresence>
-      {dish && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 lg:p-8 overflow-y-auto max-h-screen">
-          {/* Backdrop Blur */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-[#0E0C0A]/90 backdrop-blur-md"
-          />
+      <div
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden"
+        onClick={onClose}
+      >
+        {/* Backdrop Blur */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="absolute inset-0 bg-[#0E0C0A]/95 backdrop-blur-md"
+        />
 
-          {/* Modal Card Surface */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="relative z-10 w-full max-w-3xl mt-4 mb-4 sm:my-8 max-h-[calc(100vh-2rem)] overflow-y-auto bg-[#181512] border border-[#26211C] rounded-3xl shadow-2xl text-[#F5F1EB]"
-          >
-            {/* Close Button */}
+        {/* Modal Card Surface */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.95, y: 20 }}
+          transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+          className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-hidden bg-[#181512] border border-[#26211C] rounded-3xl shadow-2xl text-[#F5F1EB] flex flex-col"
+        >
+          {/* Header with Close Button */}
+          <div className="flex items-center justify-between p-6 border-b border-[#26211C] bg-[#18151A]/50">
             <button
-              onClick={onClose}
-              className="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-[#0E0C0A]/80 border border-[#26211C] text-[#A89F94] hover:text-[#F4B41A] hover:border-[#F4B41A]/50 transition-all cursor-pointer"
+              onClick={(e) => {
+                e.stopPropagation();
+                onClose();
+              }}
+              className="p-2 rounded-full bg-[#0E0C0A] border border-[#26211C] text-[#A89F94] hover:text-[#F4B41A] hover:border-[#F4B41A]/50 transition-all cursor-pointer"
               aria-label={t.close}
             >
               <X className="w-5 h-5" />
             </button>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2">
+          {/* Scrollable Content */}
+          <div className="overflow-y-auto p-6 sm:p-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Dish Photo */}
-              <div className="relative h-64 md:h-full min-h-[300px] bg-[#0E0C0A] overflow-hidden">
+              <div className="relative h-64 md:h-auto min-h-[300px] bg-[#0E0C0A] overflow-hidden rounded-2xl">
                 <img
                   src={dish.image}
                   alt={dish.title[language]}
@@ -84,7 +94,7 @@ export const DishQuickViewModal: React.FC<DishQuickViewModalProps> = ({
               </div>
 
               {/* Dish Details */}
-              <div className="p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              <div className="flex flex-col justify-between space-y-6">
                 <div>
                   {/* Category & Weight */}
                   <div className="flex items-center justify-between text-xs text-[#A89F94] mb-2 font-mono">
@@ -162,9 +172,9 @@ export const DishQuickViewModal: React.FC<DishQuickViewModalProps> = ({
                 </div>
               </div>
             </div>
-          </motion.div>
-        </div>
-      )}
+          </div>
+        </motion.div>
+      </div>
     </AnimatePresence>
   );
 };
