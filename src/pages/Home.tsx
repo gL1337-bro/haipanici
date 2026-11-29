@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import type { Variants } from 'framer-motion';
 import type { Language } from '../data/translations';
 import { translations } from '../data/translations';
 import { dishes } from '../data/dishes';
@@ -24,16 +23,6 @@ interface HomeProps {
   selectedDish: Dish | null;
   onDishSelect: (dish: Dish | null) => void;
 }
-
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.4 } },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
 
 export const Home: React.FC<HomeProps> = ({
   language,
@@ -140,7 +129,11 @@ export const Home: React.FC<HomeProps> = ({
             exit={{ opacity: 0 }}
           >
             {/* Left Column: Editorial Headline & Content */}
-            <motion.div variants={itemVariants} className="lg:col-span-7 z-10">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.5 } }}
+              className="lg:col-span-7 z-10"
+            >
               {/* Clean Editorial Eyebrow (No pill!) */}
               <div className="flex items-center gap-3 mb-6">
                 <span className="w-8 h-[1px] bg-[#F4B41A]" />
