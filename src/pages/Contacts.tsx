@@ -168,7 +168,7 @@ export const Contacts: React.FC<ContactsProps> = ({ language }) => {
 
             <div className="relative z-10 flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#F4B41A]">
-                CENTRUL ISTORIC • CHIȘINĂU
+                CENTRUL ISTORIC • EDINEŢ
               </span>
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
             </div>

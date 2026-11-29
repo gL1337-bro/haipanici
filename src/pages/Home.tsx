@@ -49,7 +49,7 @@ export const Home: React.FC<HomeProps> = ({
     {
       name: 'Andrei M.',
       rating: 5,
-      textRo: 'Cea mai bună experiență gastronomică din Chișinău. Steak-ul este flawless.',
+      textRo: 'Cea mai bună experiență gastronomică din Edineţ. Steak-ul este flawless.',
       textRu: 'Лучший гастрономический опыт в Кишиневе. Стейк просто идеальный.',
       date: '2 lunar în urmă',
     },
