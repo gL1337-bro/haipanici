@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import type { Language } from '../data/translations';
 import { translations } from '../data/translations';
@@ -11,9 +11,6 @@ import {
   Leaf, 
   UtensilsCrossed, 
   ChevronRight, 
-  Clock, 
-  Check, 
-  CookingPot
 } from 'lucide-react';
 import type { PageId } from '../components/Header';
 
@@ -31,78 +28,10 @@ export const Home: React.FC<HomeProps> = ({
   onDishSelect,
 }) => {
   const t = translations[language];
-  const [selectedCraftTab, setSelectedCraftTab] = useState<number>(0);
 
   const signatureDishes = dishes.filter(
     (d) => d.isSignature
   );
-
-  const craftExperience = {
-    ro: [
-      {
-        id: 'sear',
-        tag: '350°C • JAR DE STEJAR',
-        title: 'Sigilare instantanee în cuptorul Josper',
-        desc: 'La 350°C, reacția Maillard caramelizează exteriorul cărnii în câteva secunde, reținând toate sucurile naturale la interior fără a usca fibra musculară.',
-        details: ['Carne Black Angus Prime', 'Cărbune de stejar ecologic', 'Crustă crocantă caramelizată'],
-        stat: '350°C',
-        statLabel: 'Temperatură cuptor',
-        icon: Flame,
-      },
-      {
-        id: 'smoke',
-        tag: '110°C • AFUMARE LENTĂ',
-        title: '6 ore de afumare lentă pentru coastele BBQ',
-        desc: 'Coastele de porc sunt marinate uscat cu 14 condimente artizanale și afumate la fum rece de lemn dulce pentru a se desprinde de pe os la o simplă atingere.',
-        details: ['Glazură pe bază de Bourbon & Miere', 'Texas Dry Rub artizanal', 'Macerare 24 de ore'],
-        stat: '6 ORE',
-        statLabel: 'Timp de afumare',
-        icon: Clock,
-      },
-      {
-        id: 'aging',
-        tag: '28 ZILE • MATURARE USCATĂ',
-        title: 'Maturare proprie & Brioche proaspătă',
-        desc: 'Controlăm umiditatea și temperatura în camera de maturare proprie. Fiecare burger este montat exclusiv pe chifle brioche coapte în laboratorul nostru în fiecare dimineață.',
-        details: ['Dry-Aging 28 de zile', 'Unt artizanal 82.5%', 'Sosuri preparate de la zero'],
-        stat: '28 ZILE',
-        statLabel: 'Maturare Angus',
-        icon: CookingPot,
-      },
-    ],
-    ru: [
-      {
-        id: 'sear',
-        tag: '350°C • ДУБОВЫЕ УГЛИ',
-        title: 'Мгновенное запечатывание в печи Josper',
-        desc: 'При температуре свыше 350°C реакция Майяра мгновенно карамелизует поверхность стейка, сохраняя все мясные соки внутри без потери текстуры.',
-        details: ['Говядина Black Angus Prime', 'Экологичный дубовый уголь', 'Хрустящая корочка'],
-        stat: '350°C',
-        statLabel: 'Температура печи',
-        icon: Flame,
-      },
-      {
-        id: 'smoke',
-        tag: '110°C • МЕДЛЕННОЕ КОПЧЕНИЕ',
-        title: '6 часов бережного копчения для BBQ ребрышек',
-        desc: 'Свиные ребра маринуются с 14 авторскими специями и томятся на медленном древесном дыму, пока мясо буквально не тает во рту.',
-        details: ['Глазурь на бурбоне и диком меде', 'Крафтовый Texas Dry Rub', '24 часа маринования'],
-        stat: '6 ЧАСОВ',
-        statLabel: 'Время копчения',
-        icon: Clock,
-      },
-      {
-        id: 'aging',
-        tag: '28 ДНЕЙ • СУХОЕ СОЗРЕВАНИЕ',
-        title: 'Собственная выдержка и утренняя бриошь',
-        desc: 'Специальная камера сухого созревания мяса. Булочки бриошь на фермерском масле выпекаются в собственной пекарне каждое утро к открытию.',
-        details: ['Dry-Aging 28 дней', 'Сливочное масло 82.5%', 'Соусы без консервантов с нуля'],
-        stat: '28 ДНЕЙ',
-        statLabel: 'Выдержка Angus',
-        icon: CookingPot,
-      },
-    ],
-  }[language];
 
   const tickerItems = [
     'JOSPER OVEN 350°C',
@@ -114,6 +43,30 @@ export const Home: React.FC<HomeProps> = ({
     'ZERO COMPROMISES',
     'OPEN WOOD FIRE',
     'AUTHOR RECIPES',
+  ];
+
+  const reviews = [
+    {
+      name: 'Andrei M.',
+      rating: 5,
+      textRo: 'Cea mai bună experiență gastronomică din Chișinău. Steak-ul este flawless.',
+      textRu: 'Лучший гастрономический опыт в Кишиневе. Стейк просто идеальный.',
+      date: '2 lunar în urmă',
+    },
+    {
+      name: 'Elena S.',
+      rating: 5,
+      textRo: 'Atmosfera incroyabilă și serviciu de top. Recomand cu încredere.',
+      textRu: 'Удивительная атмосфера и сервис на высшем уровне. Рекомендую.',
+      date: '1 săptămână în urmă',
+    },
+    {
+      name: 'Ion P.',
+      rating: 5,
+      textRo: 'Burger-ele sunt fenomenale. Josper-ul face diferența.',
+      textRu: 'Бургеры потрясающие. Josper выводит их на новый уровень.',
+      date: '3 zile în urmă',
+    },
   ];
 
   return (
@@ -320,93 +273,57 @@ export const Home: React.FC<HomeProps> = ({
           </div>
         </section>
 
-        {/* The Josper Experience / Foc & Jar (Interactive Sensory Showcase) */}
-        <section className="py-24 bg-[#181512] border-y border-[#26211C] relative overflow-hidden">
+        {/* Reviews Section */}
+        <section className="py-24 bg-[#181512] border-y border-[#26211C]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-              {/* Left Column: Interactive Selector */}
-              <div className="lg:col-span-6 space-y-6">
-                <div>
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="w-6 h-[1px] bg-[#F4B41A]" />
-                    <span className="text-[11px] font-mono font-medium tracking-[0.3em] text-[#F4B41A] uppercase">
-                      SECRETUL GUSTULUI #HAIPANICI
-                    </span>
-                  </div>
-                  <h2 className="font-serif-editorial text-4xl sm:text-5xl font-bold text-[#F5F1EB] leading-tight">
-                    {language === 'ro' ? 'Maestria Josper & Foc' : 'Мастерство Josper и огня'}
-                  </h2>
-                </div>
-
-                {/* Tabs */}
-                <div className="space-y-3 pt-2">
-                  {craftExperience.map((item, idx) => {
-                    const isSelected = selectedCraftTab === idx;
-                    return (
-                      <div
-                        key={item.id}
-                        onClick={() => setSelectedCraftTab(idx)}
-                        className={`p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${
-                          isSelected
-                            ? 'bg-[#0E0C0A] border-[#F4B41A] shadow-lg shadow-[#F4B41A]/5'
-                            : 'bg-[#0E0C0A]/40 border-[#26211C] hover:border-[#F4B41A]/40'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-[11px] font-mono uppercase tracking-wider text-[#F4B41A] font-semibold">
-                            {item.tag}
-                          </span>
-                          <span className="text-xs font-mono text-[#A89F94]">0{idx + 1}</span>
-                        </div>
-                        <h4 className="text-base font-bold text-[#F5F1EB] mb-1">
-                          {item.title}
-                        </h4>
-                        <p className="text-xs text-[#A89F94] leading-relaxed">
-                          {item.desc}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <div className="flex items-center justify-center gap-3 mb-3">
+                <span className="w-6 h-[1px] bg-[#F4B41A]" />
+                <span className="text-[11px] font-mono font-medium tracking-[0.3em] text-[#F4B41A] uppercase">
+                  {language === 'ro' ? 'CE SPUN CLIENTII' : 'ЧТО ГОВОРЯТ ГОСТИ'}
+                </span>
+                <span className="w-6 h-[1px] bg-[#F4B41A]" />
               </div>
+              <h2 className="font-serif-editorial text-4xl sm:text-5xl font-bold text-[#F5F1EB] tracking-tight mb-4">
+                {language === 'ro' ? 'Recenzii de la clienți' : 'Отзывы гостей'}
+              </h2>
+            </div>
 
-              {/* Right Column: Visual Craft Spotlight */}
-              <div className="lg:col-span-6">
-                <div className="relative rounded-3xl overflow-hidden bg-[#0E0C0A] border border-[#26211C] p-8 sm:p-10">
-                  <div className="flex items-center justify-between border-b border-[#26211C] pb-6 mb-6">
-                    <div>
-                      <p className="text-xs font-mono uppercase tracking-widest text-[#A89F94]">
-                        {craftExperience[selectedCraftTab].statLabel}
-                      </p>
-                      <div className="font-serif-editorial text-5xl sm:text-6xl font-bold text-[#F4B41A] mt-1">
-                        {craftExperience[selectedCraftTab].stat}
-                      </div>
-                    </div>
-                    <div className="w-16 h-16 rounded-2xl bg-[#181512] border border-[#26211C] flex items-center justify-center">
-                      <Flame className="w-8 h-8 text-[#F4B41A]" />
-                    </div>
-                  </div>
-
-                  <h3 className="font-serif-editorial text-2xl font-bold text-[#F5F1EB] mb-4">
-                    {craftExperience[selectedCraftTab].title}
-                  </h3>
-                  <p className="text-sm text-[#A89F94] leading-relaxed mb-6">
-                    {craftExperience[selectedCraftTab].desc}
-                  </p>
-
-                  <div className="space-y-2.5 pt-4 border-t border-[#26211C]">
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#F5F1EB]">
-                      {language === 'ro' ? 'Standarde garantate:' : 'Гарантия стандартов:'}
-                    </p>
-                    {craftExperience[selectedCraftTab].details.map((detail, idx) => (
-                      <div key={idx} className="flex items-center gap-2.5 text-xs text-[#A89F94]">
-                        <Check className="w-4 h-4 text-[#F4B41A] shrink-0" />
-                        <span>{detail}</span>
-                      </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {reviews.map((review, index) => (
+                <div
+                  key={index}
+                  className="p-8 rounded-3xl bg-[#0E0C0A] border border-[#26211C] hover:border-[#F4B41A]/40 transition-all duration-300 group"
+                >
+                  <div className="flex items-center gap-2 mb-4">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Flame
+                        key={star}
+                        className={`w-4 h-4 ${star <= review.rating ? 'text-[#F4B41A]' : 'text-[#26211C]'}`}
+                      />
                     ))}
                   </div>
+                  <p className="text-sm text-[#A89F94] leading-relaxed mb-4 italic">
+                    {language === 'ro' ? review.textRo : review.textRu}
+                  </p>
+                  <div className="flex items-center justify-between pt-4 border-t border-[#26211C]/50">
+                    <span className="text-xs font-bold text-[#F5F1EB]">{review.name}</span>
+                    <span className="text-xs text-[#A89F94]/60">{review.date}</span>
+                  </div>
                 </div>
-              </div>
+              ))}
+            </div>
+
+            <div className="text-center mt-12">
+              <a
+                href="https://share.google/XvsbYp0EvXlTgmb53"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-[#26211C] hover:border-[#F4B41A] bg-[#181512] hover:bg-[#181512]/80 text-[#F5F1EB] font-semibold text-xs uppercase tracking-wider transition-all duration-300 transform hover:scale-[1.02] cursor-pointer"
+              >
+                <span>{language === 'ro' ? 'Vezi toate recenziile pe Google' : 'Посмотреть все отзывы в Google'}</span>
+                <ArrowRight className="w-4 h-4 text-[#F4B41A]" />
+              </a>
             </div>
           </div>
         </section>

@@ -188,7 +188,7 @@ export const Contacts: React.FC<ContactsProps> = ({ language }) => {
               </div>
 
               <a
-                href="https://maps.google.com"
+                href="https://share.google/XvsbYp0EvXlTgmb53"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-[#0E0C0A] border border-[#26211C] hover:border-[#F4B41A] text-[#F5F1EB] hover:text-[#F4B41A] text-xs font-mono uppercase tracking-wider transition-all"
