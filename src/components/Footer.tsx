@@ -63,7 +63,7 @@ export const Footer: React.FC<FooterProps> = ({ language, onNavigate }) => {
             <ul className="space-y-3 text-sm">
               <li className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#F4B41A] shrink-0" />
-                <span>Strada Mihai Eminescu 42, Chișinău</span>
+                <span>Strada Independenței 76, Edineţ</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#F4B41A] shrink-0" />

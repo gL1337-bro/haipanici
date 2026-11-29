@@ -34,8 +34,8 @@ export const Contacts: React.FC<ContactsProps> = ({ language }) => {
       id: 'address',
       icon: MapPin, 
       label: t.addressTitle, 
-      value: 'Strada Mihai Eminescu 42, Chișinău',
-      copyValue: 'Strada Mihai Eminescu 42, Chisinau'
+      value: 'Strada Independenței 76, Edineţ',
+      copyValue: 'Strada Independenței 76, Edinet'
     },
     { 
       id: 'phone',
