@@ -334,7 +334,7 @@ export const Home: React.FC<HomeProps> = ({
                     </span>
                   </div>
                   <h2 className="font-serif-editorial text-4xl sm:text-5xl font-bold text-[#F5F1EB] leading-tight">
-                    {language === 'ro' ? 'Arta focului viu & Cuptorul Josper' : 'Искусство живого огня и печь Josper'}
+                    {language === 'ro' ? 'Maestria Josper & Foc' : 'Мастерство Josper и огня'}
                   </h2>
                 </div>
 
