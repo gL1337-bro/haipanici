@@ -36,7 +36,7 @@ export const DishQuickViewModal: React.FC<DishQuickViewModalProps> = ({
   return (
     <AnimatePresence>
       {dish && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 lg:p-8 overflow-y-auto min-h-screen">
+        <div className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 lg:p-8 overflow-y-auto max-h-screen">
           {/* Backdrop Blur */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -52,7 +52,7 @@ export const DishQuickViewModal: React.FC<DishQuickViewModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="relative z-10 w-full max-w-3xl my-4 sm:my-8 max-h-[calc(100vh-2rem)] overflow-y-auto bg-[#181512] border border-[#26211C] rounded-3xl shadow-2xl text-[#F5F1EB]"
+            className="relative z-10 w-full max-w-3xl mt-4 mb-4 sm:my-8 max-h-[calc(100vh-2rem)] overflow-y-auto bg-[#181512] border border-[#26211C] rounded-3xl shadow-2xl text-[#F5F1EB]"
           >
             {/* Close Button */}
             <button
