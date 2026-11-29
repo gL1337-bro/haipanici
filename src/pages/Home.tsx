@@ -27,17 +27,12 @@ interface HomeProps {
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
+  visible: { opacity: 1, transition: { duration: 0.4 } },
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 25 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } },
-};
-
-const cardVariants: Variants = {
-  initial: { opacity: 0, y: 30 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } },
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
 };
 
 export const Home: React.FC<HomeProps> = ({
@@ -140,9 +135,9 @@ export const Home: React.FC<HomeProps> = ({
         <section className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 lg:mb-28">
           <motion.div
             className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center min-h-[82vh]"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
           >
             {/* Left Column: Editorial Headline & Content */}
             <motion.div variants={itemVariants} className="lg:col-span-7 z-10">
@@ -187,7 +182,11 @@ export const Home: React.FC<HomeProps> = ({
             </motion.div>
 
             {/* Right Column: Multi-Layered Visual Composition */}
-            <motion.div variants={itemVariants} className="lg:col-span-5 relative">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.5 } }}
+              className="lg:col-span-5 relative"
+            >
               {/* Warm Ambient Ember Glow */}
               <div className="absolute -inset-4 bg-gradient-to-tr from-[#F4B41A]/15 via-[#C84B31]/10 to-transparent rounded-3xl blur-3xl -z-10 pointer-events-none" />
 
@@ -267,13 +266,11 @@ export const Home: React.FC<HomeProps> = ({
               {signatureDishes.map((dish, index) => (
                 <motion.article
                   key={dish.id}
-                  variants={cardVariants}
-                  initial="initial"
-                  whileInView="animate"
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.08 }}
-                  whileHover={{ y: -8 }}
-                  className="group relative bg-[#181512] border border-[#26211C] rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#F4B41A]/50 cursor-pointer flex flex-col justify-between"
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0, transition: { duration: 0.6, delay: index * 0.08 } }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3 }}
+                  className="motion-card group relative bg-[#181512] border border-[#26211C] rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#F4B41A]/50 cursor-pointer flex flex-col justify-between"
                   onClick={() => onDishSelect(dish)}
                 >
                   <div>
@@ -282,6 +279,7 @@ export const Home: React.FC<HomeProps> = ({
                       <img
                         src={dish.image}
                         alt={dish.title[language]}
+                        loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#181512] via-transparent to-transparent opacity-40 group-hover:opacity-70 transition-opacity" />
@@ -513,6 +511,7 @@ export const Home: React.FC<HomeProps> = ({
                 <img
                   src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1200&auto=format&fit=crop"
                   alt="#Haipanici Interior Atmosphere"
+                  loading="lazy"
                   className="w-full h-full object-cover"
                 />
               </div>

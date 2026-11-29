@@ -53,6 +53,43 @@
   background: #F4B41A;
 }
 
+/* Mobile performance: smooth scrolling & hardware acceleration */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  -webkit-overflow-scrolling: touch;
+  overflow-anchor: none;
+}
+
+/* Reduce motion on mobile to prevent flickering */
+@media (max-width: 768px) {
+  .animate-marquee {
+    animation: none !important;
+  }
+  * {
+    will-change: auto !important;
+  }
+  .motion-optimized {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Hardware acceleration for animated elements */
+.motion-card,
+.motion-article {
+  will-change: transform, opacity;
+  contain: layout style paint;
+  transform: translateZ(0);
+}
+
+/* Image optimization */
+img {
+  content-visibility: auto;
+  contain-intrinsic-size: 200px 200px;
+}
+
 /* Luxury Editorial Eyebrow & Typography */
 .editorial-eyebrow {
   display: inline-flex;

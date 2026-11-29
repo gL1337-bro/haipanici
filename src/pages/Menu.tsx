@@ -18,12 +18,12 @@ type CategoryId = 'all' | 'burgers' | 'grill' | 'starters' | 'sauces' | 'drinks'
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.05 } },
+  visible: { opacity: 1, transition: { duration: 0.3 } },
 };
 
 const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+  hidden: { opacity: 0, y: 15 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
 };
 
 export const Menu: React.FC<MenuProps> = ({
@@ -141,7 +141,7 @@ export const Menu: React.FC<MenuProps> = ({
           </div>
 
           {/* Dishes Presentation */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             {filteredDishes.length === 0 ? (
               <div className="text-center py-20 bg-[#181512] border border-[#26211C] rounded-3xl">
                 <p className="text-base text-[#A89F94] mb-1">
@@ -163,9 +163,10 @@ export const Menu: React.FC<MenuProps> = ({
                 {filteredDishes.map((dish) => (
                   <motion.article
                     key={dish.id}
-                    variants={cardVariants}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0, transition: { duration: 0.4 } }}
                     whileHover={{ y: -6 }}
-                    className="group relative bg-[#181512] border border-[#26211C] rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#F4B41A]/50 cursor-pointer flex flex-col justify-between"
+                    className="motion-card group relative bg-[#181512] border border-[#26211C] rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#F4B41A]/50 cursor-pointer flex flex-col justify-between"
                     onClick={() => onDishSelect(dish)}
                   >
                     <div>
@@ -174,6 +175,7 @@ export const Menu: React.FC<MenuProps> = ({
                         <img
                           src={dish.image}
                           alt={dish.title[language]}
+                          loading="lazy"
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#181512] via-transparent to-transparent opacity-50" />
@@ -238,7 +240,7 @@ export const Menu: React.FC<MenuProps> = ({
                   >
                     <div className="flex items-start md:items-center gap-4">
                       <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#0E0C0A] shrink-0">
-                        <img src={dish.image} alt={dish.title[language]} className="w-full h-full object-cover" />
+                        <img src={dish.image} alt={dish.title[language]} loading="lazy" className="w-full h-full object-cover" />
                       </div>
                       <div>
                         <div className="flex items-center gap-3">

@@ -46,7 +46,7 @@ export const DishQuickViewModal: React.FC<DishQuickViewModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="absolute inset-0 bg-[#0E0C0A]/95 backdrop-blur-md"
+          className="absolute inset-0 bg-[#0E0C0A]/95 backdrop-blur-sm"
         />
 
         {/* Modal Card Surface */}
@@ -54,7 +54,7 @@ export const DishQuickViewModal: React.FC<DishQuickViewModalProps> = ({
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+          transition={{ duration: 0.25 }}
           className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-hidden bg-[#181512] border border-[#26211C] rounded-3xl shadow-2xl text-[#F5F1EB] flex flex-col"
         >
           {/* Header with Close Button */}
@@ -79,6 +79,7 @@ export const DishQuickViewModal: React.FC<DishQuickViewModalProps> = ({
                 <img
                   src={dish.image}
                   alt={dish.title[language]}
+                  loading="lazy"
                   className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#181512] via-transparent to-transparent md:hidden" />

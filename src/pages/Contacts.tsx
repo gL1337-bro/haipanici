@@ -11,7 +11,7 @@ interface ContactsProps {
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
+  visible: { opacity: 1, transition: { duration: 0.4 } },
 };
 
 const itemVariants: Variants = {
@@ -158,11 +158,12 @@ export const Contacts: React.FC<ContactsProps> = ({ language }) => {
             variants={itemVariants}
           >
             {/* Visual background image of restaurant entrance */}
-            <img
-              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop"
-              alt="Restaurant location preview"
-              className="absolute inset-0 w-full h-full object-cover opacity-35"
-            />
+              <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop"
+                alt="Restaurant location preview"
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover opacity-35"
+              />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0E0C0A] via-[#0E0C0A]/70 to-transparent" />
 
             <div className="relative z-10 flex items-center justify-between">

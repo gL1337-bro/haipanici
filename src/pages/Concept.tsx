@@ -13,7 +13,7 @@ interface ConceptProps {
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
+  visible: { opacity: 1, transition: { duration: 0.4 } },
 };
 
 export const Concept: React.FC<ConceptProps> = ({ language, onNavigate }) => {
@@ -53,6 +53,7 @@ export const Concept: React.FC<ConceptProps> = ({ language, onNavigate }) => {
               <img
                 src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=1200&auto=format&fit=crop"
                 alt="Josper grill signature cuts"
+                loading="lazy"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E0C0A] via-transparent to-transparent opacity-70" />
