@@ -49,8 +49,8 @@ export const Header: React.FC<HeaderProps> = ({
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#12100E]/95 backdrop-blur-md border-b border-[#2E2924] py-3 shadow-xl'
-          : 'bg-[#12100E]/80 backdrop-blur-sm border-b border-transparent py-5'
+          ? 'bg-[#0E0C0A]/95 backdrop-blur-md border-b border-[#26211C] py-3.5 shadow-2xl'
+          : 'bg-[#0E0C0A]/70 backdrop-blur-sm border-b border-transparent py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -66,14 +66,13 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative py-1 text-sm font-medium tracking-wide transition-colors ${
+                  className={`relative py-1 text-sm font-medium tracking-wider uppercase transition-colors ${
                     isActive ? 'text-[#F5F1EB]' : 'text-[#A89F94] hover:text-[#F5F1EB]'
                   }`}
                 >
                   {item.label}
-                  {/* Active Pill Indicator */}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#F4B41A] rounded-full shadow-[0_0_8px_#F4B41A]" />
+                    <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[#F4B41A] rounded-full shadow-[0_0_10px_#F4B41A]" />
                   )}
                 </button>
               );
@@ -81,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Right: Language Toggle & CTA Button */}
-          <div className="hidden md:flex items-center gap-5">
+          <div className="hidden md:flex items-center gap-4">
             <LanguageToggle
               currentLanguage={language}
               onLanguageChange={onLanguageChange}
@@ -89,9 +88,9 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={() => handleNavClick('menu')}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F4B41A] hover:bg-[#FFC83B] text-[#12100E] font-bold text-xs uppercase tracking-wider transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-md shadow-[#F4B41A]/10"
+              className="btn-shimmer flex items-center gap-2 px-5 py-2 rounded-full bg-[#181512] hover:bg-[#F4B41A] text-[#F5F1EB] hover:text-[#0E0C0A] border border-[#26211C] hover:border-[#F4B41A] font-semibold text-xs uppercase tracking-wider transition-all duration-300 transform hover:scale-[1.02] active:scale-95 cursor-pointer"
             >
-              <UtensilsCrossed className="w-4 h-4 text-[#12100E]" />
+              <UtensilsCrossed className="w-3.5 h-3.5" />
               <span>{t.seeMenu}</span>
             </button>
           </div>
@@ -104,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
             />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-[#1C1916] border border-[#2E2924] text-[#F5F1EB] hover:text-[#F4B41A] focus:outline-none"
+              className="p-2 rounded-xl bg-[#181512] border border-[#26211C] text-[#F5F1EB] hover:text-[#F4B41A] focus:outline-none"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -115,18 +114,18 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#1C1916] border-b border-[#2E2924] px-4 pt-4 pb-6 mt-3 space-y-4 shadow-2xl animate-fadeIn">
-          <nav className="flex flex-col gap-3">
+        <div className="md:hidden bg-[#181512] border-b border-[#26211C] px-4 pt-4 pb-6 mt-3 space-y-4 shadow-2xl">
+          <nav className="flex flex-col gap-2">
             {navItems.map((item) => {
               const isActive = currentPage === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`flex items-center justify-between px-4 py-3 rounded-lg text-left text-base font-medium transition-colors ${
+                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-left text-sm font-medium tracking-wide uppercase transition-colors ${
                     isActive
-                      ? 'bg-[#12100E] text-[#F4B41A] border border-[#2E2924]'
-                      : 'text-[#A89F94] hover:text-[#F5F1EB] hover:bg-[#12100E]/50'
+                      ? 'bg-[#0E0C0A] text-[#F4B41A] border border-[#26211C]'
+                      : 'text-[#A89F94] hover:text-[#F5F1EB] hover:bg-[#0E0C0A]/50'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -139,7 +138,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="pt-2">
             <button
               onClick={() => handleNavClick('menu')}
-              className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#F4B41A] text-[#12100E] font-bold text-sm uppercase tracking-wider shadow-lg"
+              className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F4B41A] text-[#0E0C0A] font-bold text-xs uppercase tracking-wider shadow-lg"
             >
               <UtensilsCrossed className="w-4 h-4" />
               <span>{t.seeMenu}</span>

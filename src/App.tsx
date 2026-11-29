@@ -25,7 +25,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#12100E] text-[#F5F1EB] flex flex-col font-sans selection:bg-[#F4B41A] selection:text-[#12100E]">
+    <div className="min-h-screen bg-[#0E0C0A] text-[#F5F1EB] flex flex-col font-sans selection:bg-[#F4B41A] selection:text-[#0E0C0A]">
       {/* Fixed Header */}
       <Header
         currentPage={currentPage}
@@ -78,7 +78,10 @@ export function App() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
             >
-              <Concept language={language} />
+              <Concept 
+                language={language} 
+                onNavigate={handleNavigate}
+              />
             </motion.div>
           )}
 
@@ -90,14 +93,19 @@ export function App() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
             >
-              <Contacts language={language} />
+              <Contacts 
+                language={language}
+              />
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
       {/* Footer */}
-      <Footer language={language} onNavigate={handleNavigate} />
+      <Footer 
+        language={language} 
+        onNavigate={handleNavigate}
+      />
     </div>
   );
 }

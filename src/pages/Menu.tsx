@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import type { Language } from '../data/translations';
@@ -6,7 +6,7 @@ import { translations } from '../data/translations';
 import { dishes } from '../data/dishes';
 import type { Dish } from '../data/dishes';
 import { DishQuickViewModal } from '../components/DishQuickViewModal';
-import { Search, Sparkles } from 'lucide-react';
+import { Search, Scale, LayoutGrid, List, ChevronRight } from 'lucide-react';
 
 interface MenuProps {
   language: Language;
@@ -18,12 +18,12 @@ type CategoryId = 'all' | 'burgers' | 'grill' | 'starters' | 'sauces' | 'drinks'
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
+  visible: { opacity: 1, transition: { staggerChildren: 0.05 } },
 };
 
 const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const } },
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
 };
 
 export const Menu: React.FC<MenuProps> = ({
@@ -36,6 +36,7 @@ export const Menu: React.FC<MenuProps> = ({
 
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeCategory, setActiveCategory] = useState<CategoryId>('all');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   const categories: { id: CategoryId; label: string }[] = [
     { id: 'all', label: t.categories.all },
@@ -62,108 +63,124 @@ export const Menu: React.FC<MenuProps> = ({
 
   return (
     <>
-      <main className="pt-28 pb-24 min-h-screen">
+      <main className="pt-28 pb-24 min-h-screen bg-[#0E0C0A]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header */}
+          {/* Header without ugly plaque */}
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1C1916] border border-[#2E2924] text-xs font-semibold uppercase tracking-widest text-[#F4B41A] mb-4">
-              <Sparkles className="w-4 h-4" />
-              #Haipanici Author's Kitchen
-            </span>
+            <div className="flex items-center justify-center gap-3 mb-3">
+              <span className="w-6 h-[1px] bg-[#F4B41A]" />
+              <span className="text-[11px] font-mono font-medium tracking-[0.3em] text-[#F4B41A] uppercase">
+                A LA CARTE & AUTHOR'S SELECTION
+              </span>
+              <span className="w-6 h-[1px] bg-[#F4B41A]" />
+            </div>
             <h1 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-[#F5F1EB] mb-4">
               {t.title}
             </h1>
-            <p className="text-lg text-[#A89F94]">
+            <p className="text-base sm:text-lg text-[#A89F94]">
               {t.subtitle}
             </p>
           </div>
 
-          {/* Search & Filter Bar */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-12">
-            {/* Category Pills + Search */}
-            <div className="flex flex-wrap gap-2 mb-4 md:mb-0">
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  className={`px-4 py-2 rounded-full bg-${cat.id === activeCategory ? '#F4B41A' : '#1C1916'} border border-${cat.id === activeCategory ? '#F4B41A' : '#2E2924'} text-${cat.id === activeCategory ? '#12100E' : '#A89F94'} font-semibold uppercase text-xs transition-colors group ${cat.id === activeCategory ? 'shadow-md' : ''} ${cat.id === 'all' && 'border-b-2'}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setActiveCategory(cat.id);
-                  }}
-                >
-                  {cat.label}
-                </button>
-              ))}
+          {/* Search, Filter & View Toggle Bar */}
+          <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-10 pb-6 border-b border-[#26211C]">
+            {/* Category Switchers */}
+            <div className="flex flex-wrap gap-2">
+              {categories.map((cat) => {
+                return (
+                  <button
+                    key={cat.id}
+                    className={`px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
+                      cat.id === activeCategory
+                        ? 'bg-[#F4B41A] text-[#0E0C0A] font-bold shadow-md shadow-[#F4B41A]/20'
+                        : 'bg-[#181512] text-[#A89F94] border border-[#26211C] hover:text-[#F5F1EB] hover:border-[#F4B41A]/40'
+                    }`}
+                    onClick={() => setActiveCategory(cat.id)}
+                  >
+                    <span>{cat.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="relative w-full md:w-80">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#2E2924]" />
-              <input
-                type="text"
-                placeholder={t.searchPlaceholder || 'Căutare preparate...'}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3.5 rounded-full bg-[#1C1916] border border-[#2E2924] text-[#F5F1EB] placeholder-[#A89F94]/50 text-sm focus:outline-none focus:border-[#F4B41A] focus:ring-1 focus:ring-[#F4B41A] transition-all duration-300"
-              />
+            {/* Right: Search & View Switcher */}
+            <div className="flex items-center gap-3">
+              <div className="relative w-full sm:w-64">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A89F94]" />
+                <input
+                  type="text"
+                  placeholder={t.searchPlaceholder}
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2 rounded-full bg-[#181512] border border-[#26211C] text-[#F5F1EB] placeholder-[#A89F94]/50 text-xs focus:outline-none focus:border-[#F4B41A] transition-colors"
+                />
+              </div>
+
+              {/* View Switcher Buttons */}
+              <div className="flex items-center p-1 rounded-full bg-[#181512] border border-[#26211C] shrink-0">
+                <button
+                  onClick={() => setViewMode('grid')}
+                  className={`p-1.5 rounded-full transition-colors cursor-pointer ${
+                    viewMode === 'grid' ? 'bg-[#F4B41A] text-[#0E0C0A]' : 'text-[#A89F94] hover:text-[#F5F1EB]'
+                  }`}
+                  aria-label="Grid view"
+                >
+                  <LayoutGrid className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setViewMode('list')}
+                  className={`p-1.5 rounded-full transition-colors cursor-pointer ${
+                    viewMode === 'list' ? 'bg-[#F4B41A] text-[#0E0C0A]' : 'text-[#A89F94] hover:text-[#F5F1EB]'
+                  }`}
+                  aria-label="List view"
+                >
+                  <List className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
 
-          {/* Dishes Grid */}
+          {/* Dishes Presentation */}
           <AnimatePresence mode="wait">
             {filteredDishes.length === 0 ? (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="text-center py-24 bg-[#1C1916]/40 border border-[#2E2924] rounded-3xl"
-              >
-                <p className="text-lg text-[#A89F94] mb-2">
+              <div className="text-center py-20 bg-[#181512] border border-[#26211C] rounded-3xl">
+                <p className="text-base text-[#A89F94] mb-1">
                   {language === 'ro' ? 'Niciun preparat găsit.' : 'Ничего не найдено.'}
                 </p>
-                <p className="text-xs text-[#A89F94]/70">
-                  {language === 'ro' ? 'Încercați alte criterii de căutare sau altă categorie.' : 'Попробуйте изменить поисковый запрос или категорию.'}
+                <p className="text-xs text-[#A89F94]/60">
+                  {language === 'ro' ? 'Încercați alte criterii de căutare.' : 'Попробуйте изменить поисковый запрос.'}
                 </p>
-              </motion.div>
-            ) : (
+              </div>
+            ) : viewMode === 'grid' ? (
+              /* GRID VIEW */
               <motion.div
-                key={activeCategory + searchQuery}
+                key={`grid-${activeCategory}-${searchQuery}`}
                 variants={containerVariants}
                 initial="hidden"
                 animate="visible"
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
               >
-                {filteredDishes.map((dish, index) => (
+                {filteredDishes.map((dish) => (
                   <motion.article
                     key={dish.id}
                     variants={cardVariants}
-                    transition={{ delay: index * 0.05 }}
-                    whileHover={{ y: -6, boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)' }}
-                    className="group relative bg-[#1C1916] border border-[#2E2924] rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#F4B41A]/50 cursor-pointer flex flex-col justify-between"
+                    whileHover={{ y: -6 }}
+                    className="group relative bg-[#181512] border border-[#26211C] rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#F4B41A]/50 cursor-pointer flex flex-col justify-between"
                     onClick={() => onDishSelect(dish)}
                   >
                     <div>
-                      {/* Image Container */}
-                      <div className="relative aspect-[16/10] overflow-hidden bg-[#12100E]">
+                      {/* Image */}
+                      <div className="relative aspect-[16/10] overflow-hidden bg-[#0E0C0A]">
                         <img
                           src={dish.image}
                           alt={dish.title[language]}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#1C1916] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#181512] via-transparent to-transparent opacity-50" />
 
-                        {/* Badge */}
                         {dish.badge && (
                           <div className="absolute top-3 left-3 z-10">
-                            <span
-                              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
-                                dish.badge === 'hit'
-                                  ? 'bg-[#C84B31] text-white shadow-md'
-                                  : dish.badge === 'chefsChoice'
-                                  ? 'bg-[#F4B41A] text-[#12100E] shadow-md'
-                                  : 'bg-[#C84B31]/90 text-white shadow-md'
-                              }`}
-                            >
-                              <Award className="w-3 h-3" />
+                            <span className="px-2.5 py-1 rounded-md text-[10px] font-mono uppercase tracking-[0.2em] font-semibold bg-[#0E0C0A]/85 backdrop-blur-md text-[#F4B41A] border border-[#F4B41A]/30">
                               {badgeT[dish.badge]}
                             </span>
                           </div>
@@ -173,39 +190,82 @@ export const Menu: React.FC<MenuProps> = ({
                       {/* Content */}
                       <div className="p-6 space-y-3">
                         <div className="flex items-center justify-between text-xs font-mono text-[#A89F94]">
-                          <span className="uppercase text-[#F4B41A]/90 font-semibold">{dish.category}</span>
+                          <span className="uppercase text-[#F4B41A] font-semibold">{dish.category}</span>
                           <span className="flex items-center gap-1">
                             <Scale className="w-3 h-3" />
                             {dish.weight} {dish.unit || t.weightUnit}
                           </span>
                         </div>
 
-                        <h3 className="font-serif-editorial text-xl font-bold text-[#F5F1EB] group-hover:text-[#F4B41A] transition-colors">
+                        <h3 className="font-serif-editorial text-2xl font-bold text-[#F5F1EB] group-hover:text-[#F4B41A] transition-colors leading-snug">
                           {dish.title[language]}
                         </h3>
 
-                        <p className="text-sm text-[#A89F94] line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-[#A89F94] line-clamp-2 leading-relaxed">
                           {dish.description[language]}
                         </p>
                       </div>
                     </div>
 
-                    {/* Footer / Price */}
-                    <div className="px-6 pb-6 pt-2 flex items-center justify-between border-t border-[#2E2924]/60">
-                      <div className="text-xl font-bold text-[#FFC83B]">
-                        {dish.price} <span className="text-xs text-[#A89F94] font-normal">{t.currency}</span>
+                    {/* Footer */}
+                    <div className="px-6 pb-6 pt-3 flex items-center justify-between border-t border-[#26211C]">
+                      <div className="text-xl font-bold text-[#F4B41A] font-mono">
+                        {dish.price} <span className="text-xs text-[#A89F94] font-normal font-sans">{t.currency}</span>
                       </div>
-                      <button
-                        className="px-4 py-2 rounded-full bg-[#12100E] border border-[#2E2924] text-xs font-bold uppercase tracking-wider text-[#F5F1EB] group-hover:bg-[#F4B41A] group-hover:text-[#12100E] group-hover:border-[#F4B41A] transition-all"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onDishSelect(dish);
-                        }}
-                      >
-                        {t.close}
-                      </button>
+                      <span className="text-xs font-mono uppercase tracking-wider text-[#A89F94] group-hover:text-[#F5F1EB] transition-colors flex items-center gap-1">
+                        {language === 'ro' ? 'Detalii' : 'Подробнее'}
+                        <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      </span>
                     </div>
                   </motion.article>
+                ))}
+              </motion.div>
+            ) : (
+              /* EDITORIAL LIST VIEW */
+              <motion.div
+                key={`list-${activeCategory}-${searchQuery}`}
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+                className="space-y-4"
+              >
+                {filteredDishes.map((dish) => (
+                  <motion.div
+                    key={dish.id}
+                    variants={cardVariants}
+                    onClick={() => onDishSelect(dish)}
+                    className="p-5 rounded-2xl bg-[#181512] border border-[#26211C] hover:border-[#F4B41A]/50 transition-all cursor-pointer flex flex-col md:flex-row md:items-center justify-between gap-4 group"
+                  >
+                    <div className="flex items-start md:items-center gap-4">
+                      <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#0E0C0A] shrink-0">
+                        <img src={dish.image} alt={dish.title[language]} className="w-full h-full object-cover" />
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-3">
+                          <h4 className="font-serif-editorial text-xl font-bold text-[#F5F1EB] group-hover:text-[#F4B41A] transition-colors">
+                            {dish.title[language]}
+                          </h4>
+                          {dish.badge && (
+                            <span className="px-2 py-0.5 rounded text-[9px] font-mono uppercase tracking-wider bg-[#0E0C0A] text-[#F4B41A] border border-[#F4B41A]/30">
+                              {badgeT[dish.badge]}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-[#A89F94] line-clamp-1 max-w-xl mt-1">
+                          {dish.description[language]}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between md:justify-end gap-6 pt-3 md:pt-0 border-t md:border-t-0 border-[#26211C]">
+                      <span className="text-xs font-mono text-[#A89F94]">
+                        {dish.weight} {dish.unit || t.weightUnit}
+                      </span>
+                      <span className="font-serif-editorial text-2xl font-bold text-[#F4B41A] font-mono">
+                        {dish.price} <span className="text-xs text-[#A89F94] font-normal font-sans">{t.currency}</span>
+                      </span>
+                    </div>
+                  </motion.div>
                 ))}
               </motion.div>
             )}
@@ -213,7 +273,6 @@ export const Menu: React.FC<MenuProps> = ({
         </div>
       </main>
 
-      {/* Quick View Modal */}
       <DishQuickViewModal
         dish={selectedDish}
         language={language}
