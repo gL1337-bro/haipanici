@@ -32,10 +32,9 @@ export const Home: React.FC<HomeProps> = ({
 }) => {
   const t = translations[language];
   const [selectedCraftTab, setSelectedCraftTab] = useState<number>(0);
-  const [signatureCategory, setSignatureCategory] = useState<'all' | 'burgers' | 'grill'>('all');
 
   const signatureDishes = dishes.filter(
-    (d) => d.isSignature && (signatureCategory === 'all' || d.category === signatureCategory)
+    (d) => d.isSignature
   );
 
   const craftExperience = {
@@ -221,7 +220,7 @@ export const Home: React.FC<HomeProps> = ({
               <div className="flex items-center justify-center gap-3 mb-3">
                 <span className="w-6 h-[1px] bg-[#F4B41A]" />
                 <span className="text-[11px] font-mono font-medium tracking-[0.3em] text-[#F4B41A] uppercase">
-                  {language === 'ro' ? '01 / REȚETE DE AUTOR' : '01 / АВТОРСКИЕ РЕЦЕПТЫ'}
+                  {language === 'ro' ? '01 / TOPURILE NOSTRE' : '01 / ГЛАВНЫЕ ХИТЫ'}
                 </span>
                 <span className="w-6 h-[1px] bg-[#F4B41A]" />
               </div>
@@ -231,27 +230,6 @@ export const Home: React.FC<HomeProps> = ({
               <p className="text-base sm:text-lg text-[#A89F94] leading-relaxed">
                 {t.signature.subtitle}
               </p>
-
-              {/* Quick Filter Switcher */}
-              <div className="flex items-center justify-center gap-2 mt-6">
-                {[
-                  { id: 'all' as const, label: language === 'ro' ? 'Toate semnăturile' : 'Все позиции' },
-                  { id: 'burgers' as const, label: language === 'ro' ? 'Burgeri' : 'Бургеры' },
-                  { id: 'grill' as const, label: language === 'ro' ? 'Steak & Josper' : 'Стейки и гриль' },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => setSignatureCategory(tab.id)}
-                    className={`px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-all cursor-pointer ${
-                      signatureCategory === tab.id
-                        ? 'bg-[#F4B41A] text-[#0E0C0A] font-bold shadow-md shadow-[#F4B41A]/20'
-                        : 'bg-[#181512] text-[#A89F94] border border-[#26211C] hover:text-[#F5F1EB] hover:border-[#F4B41A]/40'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
             </div>
 
             {/* Dishes Grid */}
