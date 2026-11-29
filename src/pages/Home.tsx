@@ -315,8 +315,8 @@ export const Home: React.FC<HomeProps> = ({
             </div>
 
             <div className="text-center mt-12">
-              <a
-                href="https://share.google/XvsbYp0EvXlTgmb53"
+                <a
+                  href="https://share.google/kWcCPei0tnRkFQurh"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-[#26211C] hover:border-[#F4B41A] bg-[#181512] hover:bg-[#181512]/80 text-[#F5F1EB] font-semibold text-xs uppercase tracking-wider transition-all duration-300 transform hover:scale-[1.02] cursor-pointer"
